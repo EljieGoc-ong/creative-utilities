@@ -924,7 +924,7 @@ export default function Home() {
 
           <div className="mt-4 grid gap-4 lg:grid-cols-3">
             <div className="rounded-2xl border border-dashed border-zinc-200 bg-white/60 p-4 shadow-inner">
-              <label className="flex h-full cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border border-zinc-100 bg-white px-4 py-8 text-center text-sm text-zinc-600 transition hover:border-violet-200 hover:bg-violet-50/50">
+              <label className="group relative flex h-72 cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-zinc-100 bg-white text-center text-sm text-zinc-600 transition hover:border-violet-200 hover:bg-violet-50/50">
                 <input
                   type="file"
                   accept="image/*"
@@ -936,24 +936,33 @@ export default function Home() {
                     }
                   }}
                 />
-                <span className="text-lg font-semibold text-violet-700">
-                  Upload image
-                </span>
-                <span>PNG, JPG, WEBP supported</span>
+                {palettePreview ? (
+                  <>
+                    <NextImage
+                      src={palettePreview}
+                      alt="Palette preview"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                      unoptimized
+                      className="object-contain"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/10 opacity-0 transition group-hover:opacity-100" />
+                    <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-white/85 px-3 py-1 text-xs font-semibold text-violet-700 shadow">
+                      Change image
+                    </span>
+                  </>
+                ) : (
+                  <div className="flex flex-col items-center gap-3 px-4">
+                    <span className="text-lg font-semibold text-violet-700">
+                      Upload image
+                    </span>
+                    <span>PNG, JPG, WEBP supported</span>
+                  </div>
+                )}
               </label>
-              {palettePreview && (
-                <div className="mt-3 rounded-lg border border-zinc-100 bg-white/70 p-2 text-xs text-zinc-500">
-                  <NextImage
-                    src={palettePreview}
-                    alt="Palette preview"
-                    width={640}
-                    height={240}
-                    unoptimized
-                    className="h-48 w-full rounded-md bg-zinc-100 object-contain"
-                  />
-                  Preview image used only in your browser.
-                </div>
-              )}
+              <p className="mt-2 text-xs text-zinc-500">
+                Preview image used only in your browser.
+              </p>
             </div>
 
             <div className="rounded-2xl border border-zinc-100 bg-white/70 p-4 shadow-sm lg:col-span-2">
