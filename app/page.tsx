@@ -428,10 +428,10 @@ export default function Home() {
         </p>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl">
+            <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">
               Mood, Meals, and Colors in one place
           </h1>
-            <p className="mt-3 max-w-3xl text-lg text-zinc-600">
+            <p className="mt-3 max-w-3xl text-lg text-white/80">
               Log how you feel, remix recipes with smart shopping lists, and build palettes straight from images. Everything stays on your device.
             </p>
           </div>
